@@ -18,7 +18,7 @@
   --g: calc(30 * var(--unit));
   --radius: var(--g);
   --display: clamp(30px, 3.125vw, 90px);
-  --body: clamp(15px, 1.30208vw, 38px);
+  --body: clamp(15px, 1.5625vw, 44px);
   --duration: 780ms;
   --ease: cubic-bezier(.22, .68, .2, 1);
 }
@@ -66,7 +66,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .wrap { margin-inline: var(--gutter); }
 .intro { font-size: var(--body); font-weight: 500; line-height: 1.45; }
 .intro > :last-child { max-width: calc(1574 * var(--unit)); }
-.eyebrow { font-family: Impact, "Arial Narrow", sans-serif; font-weight: 600; line-height: 1.2; }
+.eyebrow { font-family: Impact, "Arial Narrow", sans-serif; font-weight: 400; font-synthesis: none; line-height: 1.2; }
 .intro h2 { margin-top: calc(123 * var(--unit)); margin-bottom: calc(34 * var(--unit)); font-size: var(--display); font-weight: 600; line-height: 1.4; }
 .accent { color: var(--accent); }
 .centered { text-align: center; padding-inline: 18px; }
@@ -76,9 +76,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .visual > img, .book { transition: transform 600ms var(--ease); }
 
 .traffic { padding-top: calc(150 * var(--unit)); }
-.traffic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g); margin-top: calc(155 * var(--unit)); }
-.traffic-grid .visual { aspect-ratio: 845 / 645; border-radius: var(--radius); }
-.road::after { content: ""; position: absolute; inset: 0; background: #00000026; pointer-events: none; }
+.traffic .intro > :last-child { font-size: clamp(15px, 1.30208vw, 38px); }
+.traffic-grid { display: grid; grid-template-columns: 975fr 945fr; margin: calc(150 * var(--unit)) calc(-1 * var(--gutter)) 0; }
+.traffic-grid .road { aspect-ratio: 975 / 645; }
+.traffic-grid .air { aspect-ratio: 945 / 645; }
 .air > img { position: absolute; left: -.04%; top: .05%; width: 138.07%; max-width: none; object-fit: fill; }
 
 .time { padding-top: calc(198 * var(--unit)); }
@@ -97,7 +98,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .life-card strong { font-size: clamp(16px, 1.5625vw, 35px); font-weight: 600; }
 .life-card p + p { margin-top: calc(11 * var(--unit)); }
 
-.booking { padding-block: calc(176 * var(--unit)) calc(158 * var(--unit)); scroll-margin-top: 12px; }
+.booking { position: relative; isolation: isolate; padding-block: calc(176 * var(--unit)) calc(158 * var(--unit)); scroll-margin-top: 12px; }
 .booking .intro h2 { margin-top: calc(123 * var(--unit)); margin-bottom: calc(20 * var(--unit)); }
 .phones { padding: 0; margin: calc(100 * var(--unit)) auto 0; width: 78%; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(92 * var(--unit)); color: var(--accent); font-size: clamp(13px, 1.198vw, 30px); font-weight: 600; text-align: center; }
 .phone { position: relative; aspect-ratio: 355 / 716; overflow: hidden; margin: 0 auto calc(13 * var(--unit)); width: 100%; }
@@ -106,13 +107,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .phones li:nth-child(2) { --delay: 100ms; }
 .phones li:nth-child(3) { --delay: 200ms; }
 
-.welcome { padding-block: calc(89 * var(--unit)) calc(61 * var(--unit)); background: var(--cabin-bg); color: #000; }
+.welcome { padding-block: calc(89 * var(--unit)) calc(112 * var(--unit)); background: var(--cabin-bg); color: #000; }
 .welcome .eyebrow { color: var(--teal); }
 .welcome .intro h2 { margin-top: calc(98 * var(--unit)); }
-.welcome-images { margin-top: calc(99 * var(--unit)); display: grid; position: relative; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.welcome-images { margin-top: calc(142 * var(--unit)); display: grid; position: relative; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .welcome-images img { aspect-ratio: 962 / 541; object-fit: cover; }
-.welcome-images .cabin-fade { position: absolute; bottom: 0; aspect-ratio: 1920 / 154; }
-.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 2.4vw; justify-content: center; color: white; font-weight: 600; font-size: clamp(13px, 1.5625vw, 35px); background: #25808099; width: fit-content; max-width: calc(100% - 2 * var(--gutter)); margin: calc(21 * var(--unit)) auto 0; padding: calc(22 * var(--unit)) calc(34 * var(--unit)); border-radius: 50px; }
 
 .safety { padding-top: calc(169 * var(--unit)); }
 .safety-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(50 * var(--unit)); row-gap: calc(77 * var(--unit)); margin-top: calc(110 * var(--unit)); }
@@ -124,18 +123,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .feature { width: 83.02%; aspect-ratio: 1428 / 803; margin-top: calc(164 * var(--unit)); border-radius: calc(15 * var(--unit)); }
 .feature figcaption { position: absolute; z-index: 1; left: 4%; right: 4%; bottom: 9.5%; text-align: center; font-size: clamp(17px, 2.60417vw, 65px); font-weight: 600; }
 .feature.menu { margin: calc(195 * var(--unit)) 0 0 auto; }
-.feature.menu > img { position: absolute; left: -20.91%; top: -18.82%; width: 120.9%; height: 121%; object-fit: fill; }
+.feature.menu > img { position: absolute; left: -20.79%; top: -20.99%; width: 120.75%; height: 121%; object-fit: fill; }
 
-.closing { padding-top: calc(193 * var(--unit)); }
+.closing { padding-top: calc(221 * var(--unit)); }
+.closing .intro h2 { margin-top: calc(124 * var(--unit)); }
+.closing .closing-cabin { margin-top: calc(151 * var(--unit)); }
 .closing-cabin { margin-top: calc(190 * var(--unit)); aspect-ratio: 1920 / 1291; }
 .closing-cabin::after { content: ""; position: absolute; inset: 64% 0 0; background: linear-gradient(transparent, #0008); pointer-events: none; }
-.book { position: absolute; z-index: 1; width: 44.48%; aspect-ratio: 854 / 162; top: 15.41%; left: 50%; translate: -50% 0; overflow: hidden; border-radius: 100px; }
-.book img { position: absolute; width: 122.92%; height: 216.12%; left: -11.43%; top: -59.4%; }
-.book:active { transform: scale(.98); }
 
 @media (hover: hover) {
-  .life-card:hover img, .safety-grid figure:hover img { transform: scale(1.045); }
-  .book:hover { transform: translateY(-4px); }
+  .safety-grid figure:hover img { transform: scale(1.045); }
 }
 @keyframes enter {
   from { opacity: .05; transform: translate(var(--from-x, 0), var(--from-y, 0)); }
@@ -159,18 +156,110 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .traffic, .time, .life, .booking, .welcome, .safety, .comfort, .closing { padding-top: 76px; }
   .traffic-grid, .route, .life-grid, .phones, .welcome-images, .safety-grid, .feature, .closing-cabin { margin-top: 28px; }
   .traffic-grid, .life-grid { grid-template-columns: 1fr; }
+  .traffic-grid .visual { aspect-ratio: 3 / 2; }
+  .closing .intro h2 { margin-top: 23px; }
+  .closing .closing-cabin { margin-top: 28px; }
   .life-card { padding: 22px; aspect-ratio: 6 / 5; }
   .booking, .welcome { padding-bottom: 64px; }
   .phones { grid-template-columns: 1fr; gap: 28px; width: 100%; }
   .phone { width: min(52vw, 240px); margin-bottom: 10px; }
-  .tags { padding: 12px 16px; border-radius: 20px; }
   .safety-grid { gap: 12px; }
   .safety-grid .visual { width: 100%; border-radius: 8px; }
   .feature { width: 100%; border-radius: 10px; }
   .feature.menu { margin-top: 18px; }
-  .book { width: 52%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* The floating menu appears only once the opening has fully left the screen. */
+:root {
+  --nav-top: clamp(12px, 2.34375vw, 45px);
+  --nav-height: clamp(48px, 4.6875vw, 90px);
+}
+main > section { scroll-margin-top: calc(var(--nav-top) + var(--nav-height) + 12px); }
+.hero:focus { outline: none; }
+.floating-controls { position: fixed; z-index: 10; inset: 0; pointer-events: none; }
+.site-tabs {
+  position: absolute;
+  top: var(--nav-top);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 1.77vw, 34px);
+  height: var(--nav-height);
+  width: min(calc(100% - 24px), max(360px, 40.573vw));
+  padding-inline: clamp(15px, 2.65vw, 51px);
+  border-radius: 80px;
+  background: rgba(255, 255, 255, .6);
+  backdrop-filter: blur(15px);
+  pointer-events: auto;
+}
+.site-tabs a { color: white; text-decoration: none; font-size: clamp(14px, 1.823vw, 35px); font-weight: 500; white-space: nowrap; }
+.site-tabs a:hover { color: #16182c; }
+.brand-crop { position: relative; width: clamp(42px, 6.2vw, 119px); aspect-ratio: 119 / 72; flex-shrink: 0; overflow: hidden; }
+.brand-crop img { position: absolute; width: 138.66%; height: 152.78%; left: -21.01%; top: -29.17%; }
+.back-top { position: absolute; top: calc(var(--nav-top) + var(--nav-height) * .84); right: var(--gutter); width: clamp(42px, 3.6458vw, 70px); pointer-events: auto; }
+
+.life-card .card-hover { opacity: 0; z-index: 0; transition: opacity 300ms var(--ease); }
+.life-card > :is(h3, div) { position: relative; z-index: 1; transition: color 300ms var(--ease); }
+.life-card:focus-visible .card-hover, .life-card.is-flipped .card-hover { opacity: 1; }
+.life-card:focus-visible, .life-card.is-flipped { color: #000; }
+@media (hover: hover) {
+  .life-card:hover .card-hover { opacity: 1; }
+  .life-card:hover { color: #000; }
+}
+.booking::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(125 * var(--unit)) calc(-1 * var(--gutter)) calc(16 * var(--unit));
+  background: url("./assets/images/booking-background.webp") center / cover no-repeat;
+  opacity: .5;
+}
+.safety-grid figcaption {
+  position: absolute;
+  z-index: 1;
+  inset: auto 4% 7%;
+  text-align: center;
+  font-size: clamp(11px, 1.5625vw, 30px);
+  font-weight: 600;
+}
+.book {
+  position: absolute;
+  z-index: 1;
+  width: 43.91%;
+  aspect-ratio: 843 / 144;
+  top: 15.95%;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.7%;
+  border-radius: 100px;
+  border: 2px solid var(--accent);
+  background: rgba(21, 24, 44, .85);
+  color: white;
+  text-decoration: none;
+  font-size: clamp(12px, 2.865vw, 65px);
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 20px 25px #0004;
+  animation: book-float 3.6s ease-in-out infinite;
+}
+.book .brand-crop { width: 14.12%; }
+.book-divider { width: auto; height: 60%; }
+.book-arrow { width: 5%; margin-left: 1.8%; }
+@keyframes book-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(clamp(-12px, -.7vw, -5px)); }
+}
+@media (max-width: 700px) {
+  .back-top { top: calc(var(--nav-top) + var(--nav-height) + 10px); }
+  .booking::before { inset-block-start: 180px; }
+  .book { width: 58%; border-width: 1px; gap: 3%; }
 }

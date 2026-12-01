@@ -4,13 +4,26 @@ const video = document.querySelector('#hero-video');
 const play = document.querySelector('#hero-play');
 const sound = document.querySelector('#hero-sound');
 
-async function startHero() {
+function updateSound() {
+  sound.setAttribute('aria-pressed', String(video.muted));
+  sound.setAttribute('aria-label', video.muted ? '소리 켜기' : '음소거');
+  sound.textContent = video.muted ? '×' : '♪';
+}
+
+async function startHero(allowMuted = false) {
   if (video.ended) return;
   try {
     await video.play();
     play.hidden = true;
   } catch (error) {
-    if (error.name === 'NotAllowedError') play.hidden = false;
+    if (error.name !== 'NotAllowedError') return;
+    if (allowMuted) {
+      video.muted = true;
+      updateSound();
+      await startHero();
+    } else {
+      play.hidden = false;
+    }
   }
 }
 
@@ -33,23 +46,36 @@ video.addEventListener('error', () => {
   sound.hidden = true;
 });
 
-play.addEventListener('click', startHero);
+play.addEventListener('click', () => {
+  video.muted = false;
+  updateSound();
+  startHero();
+});
 sound.addEventListener('click', () => {
   video.muted = !video.muted;
-  sound.setAttribute('aria-pressed', String(video.muted));
-  sound.setAttribute('aria-label', video.muted ? '소리 켜기' : '음소거');
-  sound.textContent = video.muted ? '×' : '♪';
+  updateSound();
 });
+startHero(true);
 
-// The deployment includes a small manifest that enables the optional media.
-fetch('./assets/video/hero.json')
-  .then(response => response.ok ? response.json() : null)
-  .then(media => {
-    if (!media?.enabled) return;
-    video.src = video.dataset.src;
-    startHero();
-  })
-  .catch(() => { /* The poster remains visible. */ });
+const floatingControls = document.querySelector('.floating-controls');
+const syncControls = () => {
+  floatingControls.hidden = hero.getBoundingClientRect().bottom > 0;
+};
+window.addEventListener('scroll', syncControls, { passive: true });
+window.addEventListener('resize', syncControls);
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) window.scrollTo({ top: 0, behavior: 'instant' });
+  syncControls();
+});
+syncControls();
+
+document.querySelectorAll('a[href="#opening"]').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    hero.focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
+  });
+});
 
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const observer = new IntersectionObserver(entries => {
@@ -60,4 +86,11 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     }
   }, { threshold: 0.18 });
   document.querySelectorAll('[data-motion]').forEach(element => observer.observe(element));
+}
+
+// Touch screens can preview the same alternate card art with a tap.
+if (matchMedia('(hover: none)').matches) {
+  document.querySelectorAll('.life-card').forEach(card => {
+    card.addEventListener('click', () => card.classList.toggle('is-flipped'));
+  });
 }
