@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2060년대 무인 에어택시 승객 안심 서비스 AirMate">
+  <title>AIRMATE</title>
+  <link rel="preload" href="./assets/images/hero-poster.webp" as="image">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="hero has-poster" aria-label="AIRMATE">
+      <h1 class="sr-only">AIRMATE</h1>
+      <video id="hero-video" playsinline preload="none" data-src="./assets/video/hero.mp4" aria-label="AIRMATE 프로모션 영상"></video>
+      <button type="button" id="hero-play" hidden aria-label="소리와 함께 영상 재생">▶</button>
+      <button type="button" id="hero-sound" hidden aria-label="음소거" aria-pressed="false">♪</button>
+    </header>
+    <section class="wrap traffic" id="beyond-traffic">
+      <header class="intro" data-motion="rise">
+        <p class="eyebrow" lang="en">Beyond Traffic</p>
+        <h2>모두가 멈춰 있을 때, 당신은 이동합니다.</h2>
+        <p>매일 반복되는 교통체증, 예측하기 어려운 도착 시간. 이제 도로 위에서 당신의 소중한 시간을 낭비하지 마세요. AirMate가 새로운 하늘길을 열어드립니다.</p>
+      </header>
+      <div class="traffic-grid">
+        <figure class="visual road" data-motion="left"><img src="./assets/images/traffic.webp" loading="lazy" alt="정체된 도심 도로"></figure>
+        <figure class="visual air" data-motion="right"><img src="./assets/images/airway.webp" loading="lazy" alt="도심 위를 비행하는 에어택시"></figure>
+      </div>
+    </section>
+    <section class="wrap time" id="time-saved">
+      <header class="intro" data-motion="rise">
+        <p class="eyebrow" lang="en">Time Saved</p>
+        <h2 class="accent">60분의 출근길, 단 15분으로.</h2>
+        <p>상습 정체로 가득한 출근길, AirMate와 함께라면 더 이상 도로의 상황에 당신의 하루를 맞출 필요가 없습니다.</p>
+      </header>
+      <figure class="visual route" data-motion="route"><img src="./assets/images/pangyo-route.webp" loading="lazy" alt="판교에서 강남까지의 에어택시 비행 경로"></figure>
+      <figure class="visual comparison"><img src="./assets/images/time-comparison.webp" loading="lazy" alt="소요 시간 비교. 판교에서 강남 60분과 15분, 강남에서 잠실 30분과 7분, 여의도에서 잠실 50분과 12분, 안양에서 인천공항 80분과 25분."></figure>
+    </section>
+    <section class="wrap life" id="more-time">
+      <header class="intro" data-motion="rise">
+        <p class="eyebrow" lang="en">More Time, More Life</p>
+        <h2>당신의 소중한 순간은 기다려주지 않으니까</h2>
+        <p>중요한 약속부터 설레는 여행, 사랑하는 사람과의 만남까지. AirMate와 함께 이동에 쓰는 시간은 줄이고, 당신에게 소중한 순간을 더 오래 누려보세요.</p>
+      </header>
+      <div class="life-grid">
+        <article class="visual life-card">
+          <img src="./assets/images/commute.webp" loading="lazy" alt="">
+          <h3>01 출근</h3>
+          <div><p><strong>판교에서 강남까지 15분</strong></p><p>출근길에 쓰던 45분, 이제는 여유로운 아침으로.</p></div>
+        </article>
+        <article class="visual life-card">
+          <img src="./assets/images/date.webp" loading="lazy" alt="">
+          <h3>02 데이트</h3>
+          <div><p><strong>강남에서 잠실까지 7분</strong></p><p>기다림은 짧게, 사랑하는 사람에게 단 7분 만에.</p></div>
+        </article>
+        <article class="visual life-card">
+          <img src="./assets/images/travel.webp" loading="lazy" alt="">
+          <h3>03 여행</h3>
+          <div><p><strong>안양에서 인천공항까지 25분</strong></p><p>여행을 향한 설렘이 답답한 교통체증에 갇히지 않도록.</p></div>
+        </article>
+      </div>
+    </section>
+    <section class="wrap booking" id="one-tap">
+      <header class="intro centered">
+        <p class="eyebrow" lang="en">One Tap to Fly</p>
+        <h2>당신의 하늘길, 손끝에서 시작됩니다.</h2>
+        <p>목적지 선택부터 예약, 탑승까지. 복잡한 절차 없이 새로운 이동을 시작하세요.<br>몇 번의 터치만으로 도심 속 새로운 이동을 경험할 수 있습니다.</p>
+      </header>
+      <ol class="phones">
+        <li data-motion="rise"><div class="phone"><img src="./assets/images/phone-destination.webp" loading="lazy" alt=""></div>01 원하는 목적지를 선택하세요</li>
+        <li data-motion="rise"><div class="phone phone-schedule"><img src="./assets/images/phone-schedule.webp" loading="lazy" alt=""></div>02 나의 비행 일정을 한눈에 확인해요</li>
+        <li data-motion="rise"><div class="phone"><img src="./assets/images/phone-boarding.webp" loading="lazy" alt=""></div>03 QR 한 번으로 간편하게 탑승하세요</li>
+      </ol>
+    </section>
+    <section class="welcome" id="welcome-aboard">
+      <header class="intro centered">
+        <p class="eyebrow" lang="en">Welcome Aboard</p>
+        <h2>하늘은 낯설어도, 내 시간은 편하게</h2>
+        <p>처음 경험하는 무인 비행도 편안할 수 있도록, AirMate는 당신의 이동시간을 안심하고 머무를 수 있는 시간으로 바꿉니다.</p>
+      </header>
+      <div class="welcome-images">
+        <img src="./assets/images/cabin-left.webp" loading="lazy" alt="에어택시의 좌석과 개별 디스플레이">
+        <img src="./assets/images/cabin-right.webp" loading="lazy" alt="에어택시 객실에서 바라본 비행 정보">
+        <img class="cabin-fade" src="./assets/images/cabin-overlay.webp" loading="lazy" alt="">
+      </div>
+      <ul class="tags">
+        <li>#실시간 비행 안내</li><li>#안심할 수 있는 비행</li>
+        <li>#나만의 편안한 공간</li><li>#취향으로 채우는 이동시간</li>
+      </ul>
+    </section>
+    <section class="wrap safety" id="fly-with-confidence">
+      <header class="intro" data-motion="rise">
+        <p class="eyebrow" lang="en">Fly with Confidence</p>
+        <h2 class="accent">조종사가 없는 하늘에서도, 안심할 수 있도록.</h2>
+        <p>실시간 비행 경로부터 도착 예정 시간, 비행 안전 상태까지 한눈에 확인하세요.<br>비행 중 도움이 필요한 순간에도 터치 한 번으로 간편하게 도움을 요청할 수 있습니다. 낯선 비행의 불안함은 덜고, 목적지까지 더욱 편안하게 이동하세요.</p>
+      </header>
+      <div class="safety-grid">
+        <figure class="visual"><img src="./assets/images/flight-status.webp" loading="lazy" alt="비행 안전 상태를 표시하는 기내 디스플레이"></figure>
+        <figure class="visual"><img src="./assets/images/flight-route.webp" loading="lazy" alt="비행 경로를 표시하는 기내 디스플레이"></figure>
+        <figure class="visual"><img src="./assets/images/landing-alert.webp" loading="lazy" alt="긴급 착륙 상황을 안내하는 화면"></figure>
+        <figure class="visual"><img src="./assets/images/flight-help.webp" loading="lazy" alt="기내 디스플레이를 터치하는 승객"></figure>
+      </div>
+    </section>
+    <section class="wrap comfort" id="your-flight">
+      <header class="intro">
+        <p class="eyebrow" lang="en">Your Flight, Your Way</p>
+        <h2>이동하는 순간마저, 온전히 나만의 시간으로</h2>
+        <p>짧은 비행시간도 당신의 취향에 맞게, 하늘 위에서 나만의 여유를 즐겨보세요.</p>
+      </header>
+      <figure class="visual feature" data-motion="left">
+        <img src="./assets/images/seat-controls.webp" loading="lazy" alt="">
+        <figcaption>개인 맞춤형 좌석 제어</figcaption>
+      </figure>
+      <figure class="visual feature menu" data-motion="right">
+        <img src="./assets/images/personal-menu.webp" loading="lazy" alt="">
+        <figcaption>사용자 니즈에 따른 맞춤형 메뉴 선택</figcaption>
+      </figure>
+    </section>
+    <section class="closing" id="start-your-journey">
+      <header class="wrap intro" data-motion="rise">
+        <p class="eyebrow" lang="en">Start Your Journey</p>
+        <h2>이제, 여러분의 시간을 되찾으세요.</h2>
+        <p>더 빠른 이동, 더 편안한 비행, 더 여유로운 일상</p>
+      </header>
+      <div class="visual closing-cabin">
+        <img src="./assets/images/closing-cabin.webp" loading="lazy" alt="푸른 하늘이 보이는 에어택시 객실">
+        <a href="#one-tap" class="book" aria-label="Book Your Flight"><img src="./assets/images/book-button.webp" loading="lazy" alt=""></a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
