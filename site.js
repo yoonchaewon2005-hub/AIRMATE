@@ -3,6 +3,7 @@ const hero = document.querySelector('.hero');
 const video = document.querySelector('#hero-video');
 const play = document.querySelector('#hero-play');
 const sound = document.querySelector('#hero-sound');
+const replay = document.querySelector('#hero-replay');
 
 function updateSound() {
   sound.setAttribute('aria-pressed', String(video.muted));
@@ -11,7 +12,6 @@ function updateSound() {
 }
 
 async function startHero(allowMuted = false) {
-  if (video.ended) return;
   try {
     await video.play();
     play.hidden = true;
@@ -34,6 +34,7 @@ video.addEventListener('playing', () => {
     hero.classList.add('is-playing');
   }
   sound.hidden = false;
+  replay.hidden = false;
 });
 video.addEventListener('ended', () => {
   // Leave the same video element at its terminal frame.
@@ -42,11 +43,18 @@ video.addEventListener('ended', () => {
 });
 video.addEventListener('error', () => {
   hero.classList.remove('is-playing');
+  replay.hidden = true;
   play.hidden = true;
   sound.hidden = true;
 });
 
 play.addEventListener('click', () => {
+  video.muted = false;
+  updateSound();
+  startHero();
+});
+replay.addEventListener('click', () => {
+  video.currentTime = 0;
   video.muted = false;
   updateSound();
   startHero();

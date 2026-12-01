@@ -62,6 +62,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 #hero-play { left: 50%; top: 50%; translate: -50% -50%; }
 #hero-sound { right: clamp(16px, 2vw, 36px); bottom: clamp(16px, 2vw, 36px); }
+#hero-replay {
+  right: calc(clamp(16px, 2vw, 36px) + 56px);
+  bottom: clamp(16px, 2vw, 36px);
+  width: auto;
+  height: clamp(38px, 3.5vw, 48px);
+  padding: 0 14px;
+  border-radius: 999px;
+  font: 500 clamp(12px, 1vw, 14px)/1 Pretendard, sans-serif;
+}
+#hero-replay span { margin-right: 4px; font-size: 1.15em; }
+#hero-replay:hover { border-color: var(--accent); color: var(--accent); }
+
 
 .wrap { margin-inline: var(--gutter); }
 .intro { font-size: var(--body); font-weight: 500; line-height: 1.45; }
