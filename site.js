@@ -72,16 +72,54 @@ syncControls();
 document.querySelectorAll('a[href="#opening"]').forEach(link => {
   link.addEventListener('click', event => {
     event.preventDefault();
+    tabs.forEach(tab => tab.removeAttribute('aria-current'));
     hero.focus({ preventScroll: true });
     window.scrollTo({ top: 0 });
   });
 });
 
+const tabs = [...document.querySelectorAll('.site-tabs a:not(.brand-crop)')];
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(item => item.removeAttribute('aria-current'));
+    tab.setAttribute('aria-current', 'location');
+  });
+});
+
+// Keep the full copy in the layout and reveal a separate visual layer.
+const closingCopy = document.querySelector('[data-motion="type"]');
+function typeClosingCopy() {
+  const overlays = [...closingCopy.querySelectorAll('[data-type-line]')].map(line => ({
+    element: line.querySelector('.typing-reveal'),
+    text: Array.from(line.firstElementChild.textContent)
+  }));
+  const [title, description] = overlays;
+  const started = performance.now();
+  function paint(now) {
+    const elapsed = now - started;
+    title.element.textContent = title.text.slice(0, Math.floor(title.text.length * elapsed / 1200)).join('');
+    description.element.textContent = description.text.slice(0, Math.max(0, Math.floor(description.text.length * (elapsed - 1200) / 1500))).join('');
+    if (elapsed < 2700) requestAnimationFrame(paint);
+    else closingCopy.classList.remove('typing-ready');
+  }
+  requestAnimationFrame(paint);
+}
+
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  closingCopy.querySelectorAll('[data-type-line]').forEach(line => {
+    const original = document.createElement('span');
+    original.textContent = line.textContent;
+    const overlay = document.createElement('span');
+    overlay.className = 'typing-reveal';
+    overlay.setAttribute('aria-hidden', 'true');
+    line.replaceChildren(original, overlay);
+  });
+  closingCopy.classList.add('typing-ready');
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       entry.target.classList.add('entered');
+      if (entry.target === closingCopy) typeClosingCopy();
       observer.unobserve(entry.target);
     }
   }, { threshold: 0.18 });
@@ -90,7 +128,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 
 // Touch screens can preview the same alternate card art with a tap.
 if (matchMedia('(hover: none)').matches) {
-  document.querySelectorAll('.life-card').forEach(card => {
+  document.querySelectorAll('.life-card, .safety-card').forEach(card => {
     card.addEventListener('click', () => card.classList.toggle('is-flipped'));
   });
 }

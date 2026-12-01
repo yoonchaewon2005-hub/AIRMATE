@@ -132,21 +132,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .closing-cabin::after { content: ""; position: absolute; inset: 64% 0 0; background: linear-gradient(transparent, #0008); pointer-events: none; }
 
 @media (hover: hover) {
-  .safety-grid figure:hover img { transform: scale(1.045); }
+  .safety-card:hover .safety-hover { opacity: 1; }
 }
 @keyframes enter {
   from { opacity: .05; transform: translate(var(--from-x, 0), var(--from-y, 0)); }
   to { opacity: 1; transform: translate(0, 0); }
 }
-@keyframes route-enter {
-  from { opacity: .3; clip-path: inset(0 9% 0 0 round var(--radius)); }
-  to { opacity: 1; clip-path: inset(0 0 0 0 round var(--radius)); }
-}
 [data-motion="rise"] { --from-y: 24px; }
 [data-motion="left"] { --from-x: -20px; }
 [data-motion="right"] { --from-x: 20px; }
 [data-motion].entered { animation: enter var(--duration) var(--ease) var(--delay, 0ms) both; }
-[data-motion="route"].entered { animation-name: route-enter; }
+[data-motion="route"].entered, [data-motion="traffic"].entered, [data-motion="type"].entered { animation: none; }
 
 @media (max-width: 700px) {
   :root { --g: 14px; --radius: 14px; }
@@ -175,8 +171,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 /* The floating menu appears only once the opening has fully left the screen. */
 :root {
-  --nav-top: clamp(12px, 2.34375vw, 45px);
-  --nav-height: clamp(48px, 4.6875vw, 90px);
+  --nav-top: 0px;
+  --nav-height: clamp(48px, 4.2708vw, 82px);
 }
 main > section { scroll-margin-top: calc(var(--nav-top) + var(--nav-height) + 12px); }
 .hero:focus { outline: none; }
@@ -200,9 +196,10 @@ main > section { scroll-margin-top: calc(var(--nav-top) + var(--nav-height) + 12
 }
 .site-tabs a { color: white; text-decoration: none; font-size: clamp(14px, 1.823vw, 35px); font-weight: 500; white-space: nowrap; }
 .site-tabs a:hover { color: #16182c; }
+.site-tabs a[aria-current="location"] { color: #4bffff; font-weight: 600; }
 .brand-crop { position: relative; width: clamp(42px, 6.2vw, 119px); aspect-ratio: 119 / 72; flex-shrink: 0; overflow: hidden; }
 .brand-crop img { position: absolute; width: 138.66%; height: 152.78%; left: -21.01%; top: -29.17%; }
-.back-top { position: absolute; top: calc(var(--nav-top) + var(--nav-height) * .84); right: var(--gutter); width: clamp(42px, 3.6458vw, 70px); pointer-events: auto; }
+.back-top { position: absolute; bottom: max(clamp(16px, 3.3333vw, 64px), env(safe-area-inset-bottom)); right: var(--gutter); width: clamp(42px, 3.6458vw, 70px); pointer-events: auto; }
 
 .life-card .card-hover { opacity: 0; z-index: 0; transition: opacity 300ms var(--ease); }
 .life-card > :is(h3, div) { position: relative; z-index: 1; transition: color 300ms var(--ease); }
@@ -259,7 +256,66 @@ main > section { scroll-margin-top: calc(var(--nav-top) + var(--nav-height) + 12
   50% { transform: translateY(clamp(-12px, -.7vw, -5px)); }
 }
 @media (max-width: 700px) {
-  .back-top { top: calc(var(--nav-top) + var(--nav-height) + 10px); }
   .booking::before { inset-block-start: 180px; }
   .book { width: 58%; border-width: 1px; gap: 3%; }
 }
+
+.safety-card .safety-hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 280ms var(--ease);
+}
+.safety-card:focus-visible .safety-hover, .safety-card.is-flipped .safety-hover { opacity: 1; }
+
+@media (min-width: 701px) {
+  .life .intro .life-description {
+    max-width: none;
+    white-space: nowrap;
+    font-size: min(var(--body), 1.55vw);
+  }
+  .life-card:has(.travel-description) { padding-inline: calc(29 * var(--unit)); }
+  .life-card .travel-description {
+    white-space: nowrap;
+    font-size: min(clamp(14px, 1.198vw, 30px), 1.198vw);
+  }
+}
+
+.traffic-grid .visual img { transition: filter 450ms ease, scale 600ms var(--ease); }
+@media (hover: hover) {
+  .traffic-grid:has(.air:hover) .road img { filter: saturate(.45) brightness(.68); }
+  .traffic-grid:has(.air:hover) .air img { scale: 1.045; }
+  .traffic-grid:has(.road:hover) .air img { filter: brightness(.82); }
+}
+.traffic-grid.entered .road img { animation: road-arrival 1050ms ease-out both; }
+.traffic-grid.entered .air img { animation: air-arrival 780ms var(--ease) 220ms both; }
+@keyframes road-arrival {
+  from { opacity: .62; transform: translateX(-1.25%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes air-arrival {
+  from { opacity: .3; transform: translate(2.5%, 3.5%) scale(1.055); }
+  to { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+.route-motion { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
+.route-motion path { fill: none; stroke: #b8ffff; stroke-width: 2.3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; filter: drop-shadow(0 0 5px #4bffff); }
+.route-motion circle { fill: none; stroke: #9fffff; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.route.entered path { animation: flight-trace 1300ms var(--ease) 120ms both; }
+.route.entered .route-start { animation: flight-pin 580ms ease-out both; }
+.route.entered .route-end { animation: flight-pin 650ms ease-out 1050ms both; }
+@keyframes flight-trace {
+  0% { stroke-dashoffset: 1; opacity: .95; }
+  78% { stroke-dashoffset: 0; opacity: .95; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes flight-pin {
+  0% { opacity: 0; transform: translateY(-16px) scale(.45); }
+  36% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: scale(2.35); }
+}
+
+[data-type-line] { position: relative; }
+.typing-ready [data-type-line] > :first-child { color: transparent; }
+.typing-reveal { position: absolute; inset: 0; pointer-events: none; }
+.closing .intro:not(.typing-ready) .typing-reveal { display: none; }
