@@ -78,7 +78,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .visual > img, .book { transition: transform 600ms var(--ease); }
 
 .traffic { padding-top: calc(150 * var(--unit)); }
-.traffic .intro > :last-child { font-size: clamp(15px, 1.30208vw, 38px); }
+.traffic .intro > :last-child { font-size: var(--body); line-height: 1.4; }
 .traffic-grid { display: grid; grid-template-columns: 975fr 945fr; margin: calc(150 * var(--unit)) calc(-1 * var(--gutter)) 0; }
 .traffic-grid .road { aspect-ratio: 975 / 645; }
 .traffic-grid .air { aspect-ratio: 945 / 645; }
@@ -396,7 +396,8 @@ main > section { scroll-margin-top: calc(var(--nav-top) + var(--nav-height) + 12
   .intro .eyebrow { line-height: calc(36 * var(--unit)); }
   .intro h2 { font-size: calc(60 * var(--unit)); line-height: 1.4; margin-top: calc(123 * var(--unit)); }
   .intro > :last-child { max-width: 100%; }
-  .traffic .intro > :last-child { font-size: calc(25 * var(--unit)); max-width: calc(1479 * var(--unit)); }
+  .traffic .intro h2 { margin-bottom: calc(35 * var(--unit)); }
+  .traffic .intro > :last-child { font-size: calc(30 * var(--unit)); }
   .time .intro > :last-child { max-width: calc(1479 * var(--unit)); }
   .life .intro .life-description { font-size: calc(30 * var(--unit)); }
   .booking .intro h2 { margin-top: calc(117 * var(--unit)); }
