@@ -95,39 +95,50 @@ tabs.forEach(tab => {
 });
 
 // Keep the full copy in the layout and reveal a separate visual layer.
-const closingCopy = document.querySelector('[data-motion="type"]');
-function typeClosingCopy() {
-  const overlays = [...closingCopy.querySelectorAll('[data-type-line]')].map(line => ({
-    element: line.querySelector('.typing-reveal'),
-    text: Array.from(line.firstElementChild.textContent)
-  }));
-  const [title, description] = overlays;
+function typeCopy(copy) {
+  let totalDuration = 0;
+  const overlays = [...copy.querySelectorAll('[data-type-line]')].map(line => {
+    const duration = Number(line.dataset.typeLine);
+    const start = totalDuration;
+    totalDuration += duration;
+    return {
+      element: line.querySelector('.typing-reveal'),
+      text: Array.from(line.firstElementChild.textContent),
+      duration,
+      start
+    };
+  });
   const started = performance.now();
   function paint(now) {
     const elapsed = now - started;
-    title.element.textContent = title.text.slice(0, Math.floor(title.text.length * elapsed / 1200)).join('');
-    description.element.textContent = description.text.slice(0, Math.max(0, Math.floor(description.text.length * (elapsed - 1200) / 1500))).join('');
-    if (elapsed < 2700) requestAnimationFrame(paint);
-    else closingCopy.classList.remove('typing-ready');
+    for (const { element, text, duration, start } of overlays) {
+      const count = Math.max(0, Math.floor(text.length * (elapsed - start) / duration));
+      element.textContent = text.slice(0, count).join('');
+    }
+    if (elapsed < totalDuration) requestAnimationFrame(paint);
+    else copy.classList.remove('typing-ready');
   }
   requestAnimationFrame(paint);
 }
 
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  closingCopy.querySelectorAll('[data-type-line]').forEach(line => {
-    const original = document.createElement('span');
-    original.textContent = line.textContent;
-    const overlay = document.createElement('span');
-    overlay.className = 'typing-reveal';
-    overlay.setAttribute('aria-hidden', 'true');
-    line.replaceChildren(original, overlay);
+  const typing = document.querySelectorAll('[data-motion="type"]');
+  typing.forEach(copy => {
+    copy.classList.add('typing-ready');
+    copy.querySelectorAll('[data-type-line]').forEach(line => {
+      const original = document.createElement('span');
+      original.textContent = line.textContent;
+      const overlay = document.createElement('span');
+      overlay.className = 'typing-reveal';
+      overlay.setAttribute('aria-hidden', 'true');
+      line.replaceChildren(original, overlay);
+    });
   });
-  closingCopy.classList.add('typing-ready');
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       entry.target.classList.add('entered');
-      if (entry.target === closingCopy) typeClosingCopy();
+      if (entry.target.dataset.motion === 'type') typeCopy(entry.target);
       observer.unobserve(entry.target);
     }
   }, { threshold: 0.18 });
@@ -149,4 +160,14 @@ if (boarding && 'IntersectionObserver' in window && !matchMedia('(prefers-reduce
     slider.classList.toggle('is-playing', entry.isIntersecting);
   }, { threshold: 0 });
   observer.observe(slider);
+}
+
+
+const visionVideo = document.querySelector('.vision-video');
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) visionVideo.play().catch(() => {});
+    else visionVideo.pause();
+  });
+  observer.observe(visionVideo);
 }

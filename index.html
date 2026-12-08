@@ -10,8 +10,8 @@
     if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
   </script>
   <link rel="preload" href="./assets/images/hero-poster.webp" as="image">
-  <link rel="stylesheet" href="./styles.css?v=beyond-traffic">
-  <script src="./site.js?v=final-1209" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=our-vision">
+  <script src="./site.js?v=our-vision" defer></script>
 </head>
 <body>
   <main>
@@ -41,6 +41,17 @@
         <figure class="visual road"><img src="./assets/images/traffic.webp" loading="lazy" alt="정체된 도심 도로"></figure>
         <figure class="visual air"><img src="./assets/images/airway.webp" loading="lazy" alt="도심 위를 비행하는 에어택시"></figure>
       </div>
+    </section>
+    <section class="vision" aria-labelledby="vision-title">
+      <video class="vision-video" poster="./assets/images/our-vision-poster.webp" src="./assets/video/our-vision.mp4" muted playsinline loop preload="metadata" aria-hidden="true"></video>
+      <header class="vision-copy" data-motion="type">
+        <p class="eyebrow" lang="en">Our Vision</p>
+        <h2 id="vision-title" data-type-line="1600">별과 별을 잇듯, 당신의 일상과 소중한 순간을 잇습니다.</h2>
+        <div class="vision-description">
+          <p data-type-line="1600">에어메이트는 무인 에어택시의 낯선 이동 경험을 안전하고 편안한 일상으로 바꾸고자 합니다.</p>
+          <p data-type-line="1600">이동의 제약을 넘어 사람과 공간, 소중한 순간을 연결하는 새로운 이동 경험을 지향합니다.</p>
+        </div>
+      </header>
     </section>
     <section class="wrap time" id="time-saved">
       <header class="intro" data-motion="rise">
@@ -163,8 +174,8 @@
     <section class="closing" id="start-your-journey">
       <header class="wrap intro centered" data-motion="type">
         <p class="eyebrow" lang="en">Start Your Journey</p>
-        <h2 class="accent" data-type-line>이제, 여러분의 시간을 되찾으세요.</h2>
-        <p data-type-line>더 빠른 이동, 더 편안한 비행, 더 여유로운 일상</p>
+        <h2 class="accent" data-type-line="1200">이제, 여러분의 시간을 되찾으세요.</h2>
+        <p data-type-line="1500">더 빠른 이동, 더 편안한 비행, 더 여유로운 일상</p>
       </header>
       <div class="visual closing-cabin">
         <img src="./assets/images/closing-cabin.webp" loading="lazy" alt="푸른 하늘이 보이는 에어택시 객실">
