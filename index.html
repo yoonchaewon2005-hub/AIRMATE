@@ -10,8 +10,8 @@
     if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
   </script>
   <link rel="preload" href="./assets/images/hero-poster.webp" as="image">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./site.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=final-1209">
+  <script src="./site.js?v=final-1209" defer></script>
 </head>
 <body>
   <main>
@@ -19,7 +19,7 @@
       <h1 class="sr-only">AIRMATE</h1>
       <video id="hero-video" playsinline preload="auto" src="./assets/video/hero.mp4" aria-label="AIRMATE 프로모션 영상"></video>
       <button type="button" id="hero-play" hidden aria-label="소리와 함께 영상 재생">▶</button>
-      <button type="button" id="hero-replay" hidden><span aria-hidden="true">↻</span> 소리와 함께 다시 재생</button>
+      <button type="button" id="hero-replay" hidden aria-label="소리와 함께 다시 재생" title="다시 재생">↻</button>
       <button type="button" id="hero-sound" hidden aria-label="음소거" aria-pressed="false">♪</button>
     </header>
     <div class="floating-controls" hidden>
@@ -48,14 +48,28 @@
         <h2 class="accent">60분의 출근길, 단 15분으로.</h2>
         <p>상습 정체로 가득한 출근길, AirMate와 함께라면 더 이상 도로의 상황에 당신의 하루를 맞출 필요가 없습니다.</p>
       </header>
-      <figure class="visual route" data-motion="route"><img src="./assets/images/pangyo-gangnam.webp" loading="lazy" alt="판교에서 강남까지의 에어택시 비행 경로">
-        <svg class="route-motion" viewBox="0 0 2048 655" preserveAspectRatio="none" aria-hidden="true">
-          <path pathLength="1" d="M1851 548 C1808 375 1668 258 1453 239 L1419 239"/>
-          <circle class="route-start" cx="1851" cy="548" r="18"/>
-          <circle class="route-end" cx="1419" cy="239" r="18"/>
+      <figure class="visual route" data-motion="route"><img src="./assets/images/pangyo-gangnam-final.webp" loading="lazy" alt="판교에서 강남까지의 에어택시 비행 경로">
+        <svg class="route-motion" viewBox="0 0 2170 725" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="1" d="M1962 603 C1908 410 1765 299 1540 266 L1503 265"/>
+          <circle class="route-start" cx="1962" cy="603" r="18"/>
+          <circle class="route-end" cx="1503" cy="265" r="18"/>
         </svg>
       </figure>
       <figure class="visual comparison"><img src="./assets/images/time-comparison.webp" loading="lazy" alt="소요 시간 비교. 판교에서 강남 60분과 15분, 강남에서 잠실 30분과 7분, 여의도에서 잠실 50분과 12분, 안양에서 인천공항 80분과 25분."></figure>
+    </section>
+    <section class="wrap value">
+      <header class="intro">
+        <p class="eyebrow" lang="en">What Is Your Time Worth?</p>
+        <h2>비용을 시간의 가치로 연결합니다.</h2>
+        <p>단순히 목적지에 도착하는 것을 넘어, 이동에 소비되는 시간을 당신의 일상으로 돌려드립니다.</p>
+      </header>
+      <figure class="visual value-chart">
+        <img src="./assets/images/fare-comparison.webp" loading="lazy" alt="노선별 일반 택시와 에어메이트의 요금 및 절약 시간 비교">
+        <figcaption>
+          <strong>비용의 차이보다,<br>더 큰 시간의 차이.</strong>
+          <p>최대 55분의 여유, 비용 그 이상의<br>가치를 에어메이트와 함께 경험하세요.</p>
+        </figcaption>
+      </figure>
     </section>
     <section class="wrap life" id="more-time">
       <header class="intro" data-motion="rise">
@@ -105,6 +119,17 @@
       <div class="welcome-images">
         <img src="./assets/images/cabin-left.webp" loading="lazy" alt="에어택시의 좌석과 개별 디스플레이">
         <img src="./assets/images/cabin-right.webp" loading="lazy" alt="에어택시 객실에서 바라본 비행 정보">
+      </div>
+    </section>
+    <section class="boarding" aria-labelledby="boarding-title">
+      <div class="boarding-brand brand-crop"><img src="./assets/images/brand-mark.webp" alt="AirMate"></div>
+      <p class="boarding-meta"><strong>2A</strong><span>Air Taxi</span></p>
+      <h2 id="boarding-title" class="eyebrow" lang="en">Welcome to AirMate</h2>
+      <p class="boarding-copy">에어메이트와 함께, 더 빠르고 편안한 이동을 시작합니다.</p>
+      <div class="boarding-seat"><img src="./assets/images/boarding-seat.webp" loading="lazy" alt=""></div>
+      <div class="boarding-slider">
+        <p>좌석에 앉으면 탑승이 완료됩니다.</p>
+        <span class="boarding-thumb" aria-hidden="true"><img src="./assets/images/boarding-arrow.svg" alt=""></span>
       </div>
     </section>
     <section class="wrap safety" id="fly-with-confidence">

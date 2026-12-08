@@ -140,3 +140,13 @@ if (matchMedia('(hover: none)').matches) {
     card.addEventListener('click', () => card.classList.toggle('is-flipped'));
   });
 }
+
+// Replay the boarding slide each time its section re-enters the viewport.
+const boarding = document.querySelector('.boarding');
+if (boarding && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const slider = boarding.querySelector('.boarding-slider');
+  const observer = new IntersectionObserver(([entry]) => {
+    slider.classList.toggle('is-playing', entry.isIntersecting);
+  }, { threshold: 0 });
+  observer.observe(slider);
+}

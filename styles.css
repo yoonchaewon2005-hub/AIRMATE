@@ -62,18 +62,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 #hero-play { left: 50%; top: 50%; translate: -50% -50%; }
 #hero-sound { right: clamp(16px, 2vw, 36px); bottom: clamp(16px, 2vw, 36px); }
-#hero-replay {
-  right: calc(clamp(16px, 2vw, 36px) + 56px);
-  bottom: clamp(16px, 2vw, 36px);
-  width: auto;
-  height: clamp(38px, 3.5vw, 48px);
-  padding: 0 14px;
-  border-radius: 999px;
-  font: 500 clamp(12px, 1vw, 14px)/1 Pretendard, sans-serif;
-}
-#hero-replay span { margin-right: 4px; font-size: 1.15em; }
+#hero-replay { right: calc(clamp(16px, 2vw, 36px) + 56px); bottom: clamp(16px, 2vw, 36px); font-size: 26px; }
 #hero-replay:hover { border-color: var(--accent); color: var(--accent); }
-
 
 .wrap { margin-inline: var(--gutter); }
 .intro { font-size: var(--body); font-weight: 500; line-height: 1.45; }
@@ -330,3 +320,124 @@ main > section { scroll-margin-top: calc(var(--nav-top) + var(--nav-height) + 12
 .typing-ready [data-type-line] > :first-child { color: transparent; }
 .typing-reveal { position: absolute; inset: 0; pointer-events: none; }
 .closing .intro:not(.typing-ready) .typing-reveal { display: none; }
+
+.route { aspect-ratio: 1721 / 551; border-radius: calc(95 * var(--unit)); }
+.route > img, .route-motion { position: absolute; top: -2.01%; height: 104.32%; width: 100%; left: 0; bottom: auto; object-fit: fill; }
+.comparison { border-radius: calc(60 * var(--unit)); }
+.value { padding-top: 76px; }
+.value-chart { margin-top: 28px; aspect-ratio: 1720 / 574; border-radius: calc(93 * var(--unit)); }
+.value-chart figcaption { position: absolute; inset: 0 auto 0 0; width: 26.63%; padding: 5.99% 0 0 5.23%; background: #0007; line-height: 1.4; }
+.value-chart strong { font-size: calc(45 * var(--unit)); }
+.value-chart figcaption p { margin-top: calc(21 * var(--unit)); font-size: calc(20 * var(--unit)); white-space: nowrap; }
+
+.boarding {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1920 / 1100;
+  margin-top: calc(221 * var(--unit));
+  background: #15182c url("./assets/images/boarding-background.webp") center / cover no-repeat;
+  text-align: center;
+}
+.boarding-brand { position: absolute; top: 9.09%; left: 5.208%; }
+.boarding-meta { position: absolute; right: 5.208%; top: 9.09%; display: flex; align-items: center; gap: calc(28 * var(--unit)); font-size: clamp(13px, 1.823vw, 48px); }
+.boarding-meta span { border-left: 1px solid #fff9; padding-inline-start: calc(28 * var(--unit)); }
+.boarding h2 { position: absolute; inset: 24.45% 0 auto; font-size: clamp(28px, 5.2083vw, 140px); line-height: normal; }
+.boarding-copy { position: absolute; inset: 39.55% 5% auto; font-size: clamp(13px, 1.5625vw, 42px); line-height: normal; }
+.boarding-seat { position: absolute; top: 49.27%; left: 50%; translate: -50%; width: 11.93%; aspect-ratio: 229 / 187; overflow: hidden; }
+.boarding-seat img { position: absolute; top: -10.29%; left: -26.03%; width: 154.79%; height: 118.06%; }
+.boarding-slider {
+  position: absolute;
+  top: 69.82%;
+  left: 50%;
+  translate: -50%;
+  width: 33.8%;
+  height: 8.45%;
+  display: grid;
+  place-items: center;
+  padding-inline: 0;
+  border: 2px solid #4bffff;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b7ffff4d, #ffffff4d 53.365%, #b1a1b84d);
+  overflow: hidden;
+}
+.boarding-slider p { font-size: clamp(12px, 1.6667vw, 44px); font-weight: 500; transform: translateX(18%); }
+.boarding-thumb { position: absolute; inset: 0 auto 0 0; width: 22.8%; display: grid; place-items: center; border-radius: inherit; background: linear-gradient(117deg, #004444, #000); }
+.boarding-thumb img { width: 13.5%; }
+.boarding-slider.is-playing .boarding-thumb { animation: boarding-slide 1.35s var(--ease) .25s both; }
+.boarding-slider.is-playing p { animation: boarding-label 1.35s var(--ease) .25s both; }
+@keyframes boarding-slide { to { translate: 338% 0; } }
+@keyframes boarding-label { to { transform: translateX(-18%); } }
+
+@media (min-width: 1000px) {
+  /* Vertical anchors are measured from the 1920px Figma artboard. */
+  main > :is(.traffic, .time, .value, .life, .booking, .welcome, .safety, .comfort, .closing) {
+    position: relative;
+    height: calc(var(--section-height) * var(--unit));
+    padding-block: 0;
+  }
+  .traffic { --section-height: 1450; --intro-y: 150; }
+  .time { --section-height: 1813; --intro-y: 0; }
+  .value { --section-height: 1146; --intro-y: 0; }
+  .life { --section-height: 1219; --intro-y: 0; }
+  .booking { --section-height: 1710; --intro-y: 0; }
+  .welcome { --section-height: 1175; --intro-y: 89; }
+  .boarding { margin-top: calc(221 * var(--unit)); }
+  .safety { --section-height: 1883; --intro-y: 227; }
+  .comfort { --section-height: 2586; --intro-y: 0; }
+  .closing { --section-height: 1765; --intro-y: 0; }
+  main > section:not(.boarding) > .intro {
+    position: absolute; top: calc(var(--intro-y) * var(--unit)); inset-inline: 0;
+    font-size: calc(30 * var(--unit)); line-height: 1.4;
+  }
+  .intro .eyebrow { line-height: calc(36 * var(--unit)); }
+  .intro h2 { font-size: calc(60 * var(--unit)); line-height: 1.4; margin-top: calc(123 * var(--unit)); }
+  .intro > :last-child { max-width: 100%; }
+  .traffic .intro > :last-child { font-size: calc(25 * var(--unit)); max-width: calc(1479 * var(--unit)); }
+  .time .intro > :last-child { max-width: calc(1479 * var(--unit)); }
+  .life .intro .life-description { font-size: calc(30 * var(--unit)); }
+  .booking .intro h2 { margin-top: calc(117 * var(--unit)); }
+  .booking .intro > :last-child, .safety .intro > :last-child, .comfort .intro > :last-child, .closing .intro > :last-child { line-height: 1.5; }
+  .safety .intro > :last-child { font-size: calc(28 * var(--unit)); }
+  .welcome .intro h2 { margin-top: calc(92 * var(--unit)); }
+  .closing .intro h2 { margin-top: calc(124 * var(--unit)); }
+  .traffic-grid, .route, .comparison, .value-chart, .life-grid, .phones, .welcome-images, .safety-grid, .feature, .closing .closing-cabin {
+    position: absolute; top: calc(var(--asset-y) * var(--unit)); inset-inline: 0; margin-block: 0;
+  }
+  .traffic-grid { --asset-y: 607; }
+  .route { --asset-y: 430; }
+  .comparison { --asset-y: 1077; }
+  .value-chart { --asset-y: 393; }
+  .life-grid { --asset-y: 392; }
+  .life-card { padding-top: calc(47 * var(--unit)); padding-bottom: calc(46 * var(--unit)); }
+  .life-card:first-child { padding-inline: calc(63 * var(--unit)); }
+  .life-card h3 { line-height: 1.4; }
+  .phones { --asset-y: 431; width: calc(1252 * var(--unit)); grid-template-columns: 355fr 366fr 349fr; gap: calc(91 * var(--unit)); }
+  .phones li { white-space: nowrap; font-size: calc(23 * var(--unit)); }
+  .phone { height: calc(716 * var(--unit)); }
+  .booking::before { inset-block: calc(125 * var(--unit)) auto; height: calc(1209 * var(--unit)); }
+  .welcome-images { --asset-y: 522; }
+  .safety-grid { --asset-y: 743; }
+  .feature { --asset-y: 474; }
+  .feature.menu { --asset-y: 1472; margin-block: 0; }
+  .closing .closing-cabin { --asset-y: 474; }
+}
+@media (max-width: 700px) {
+  .value-chart { aspect-ratio: auto; }
+  .value-chart > img { height: auto; }
+  .value-chart figcaption { position: static; width: auto; padding: 14px 0 0; background: none; }
+  .value-chart strong { font-size: 20px; }
+  .value-chart figcaption p { margin-top: 8px; font-size: 14px; white-space: normal; }
+  .boarding { aspect-ratio: auto; min-height: 330px; }
+  .boarding-slider { width: max(250px, 64%); height: 42px; }
+  .boarding-seat { width: 62px; }
+}
+
+@media (min-width: 1000px) {
+  .safety-grid { grid-template-columns: repeat(2, calc(771 * var(--unit))); column-gap: calc(50 * var(--unit)); }
+  .safety-grid .visual { width: 100%; }
+  .safety-grid .visual:nth-child(n+3) { justify-self: start; margin-left: calc(128 * var(--unit)); }
+  .safety-grid figcaption { top: calc(371 * var(--unit)); bottom: auto; line-height: normal; font-size: calc(30 * var(--unit)); }
+  .feature figcaption { top: calc(665 * var(--unit)); bottom: auto; line-height: normal; font-size: calc(50 * var(--unit)); }
+  .life-card p { font-size: calc(23 * var(--unit)); }
+  .life-card strong { font-size: calc(30 * var(--unit)); }
+}
