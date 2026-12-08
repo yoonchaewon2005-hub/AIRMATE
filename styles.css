@@ -346,6 +346,7 @@ main > section { scroll-margin-top: calc(var(--nav-top) + var(--nav-height) + 12
 .boarding-seat { position: absolute; top: 49.27%; left: 50%; translate: -50%; width: 11.93%; aspect-ratio: 229 / 187; overflow: hidden; }
 .boarding-seat img { position: absolute; top: -10.29%; left: -26.03%; width: 154.79%; height: 118.06%; }
 .boarding-slider {
+  --boarding-duration: 3s;
   position: absolute;
   top: 69.82%;
   left: 50%;
@@ -363,10 +364,13 @@ main > section { scroll-margin-top: calc(var(--nav-top) + var(--nav-height) + 12
 .boarding-slider p { font-size: clamp(12px, 1.6667vw, 44px); font-weight: 500; transform: translateX(18%); }
 .boarding-thumb { position: absolute; inset: 0 auto 0 0; width: 22.8%; display: grid; place-items: center; border-radius: inherit; background: linear-gradient(117deg, #004444, #000); }
 .boarding-thumb img { width: 13.5%; }
-.boarding-slider.is-playing .boarding-thumb { animation: boarding-slide 1.35s var(--ease) .25s both; }
-.boarding-slider.is-playing p { animation: boarding-label 1.35s var(--ease) .25s both; }
+.boarding-slider.is-playing .boarding-thumb { animation: boarding-slide var(--boarding-duration) ease-in-out both; }
+.boarding-slider.is-playing p { animation: boarding-label var(--boarding-duration) ease-in-out both; }
 @keyframes boarding-slide { to { translate: 338% 0; } }
-@keyframes boarding-label { to { transform: translateX(-18%); } }
+@keyframes boarding-label {
+  0%, 20% { opacity: 1; }
+  65%, 100% { opacity: 0; }
+}
 
 @media (min-width: 1000px) {
   /* Vertical anchors are measured from the 1920px Figma artboard. */
