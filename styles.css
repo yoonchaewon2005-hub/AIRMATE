@@ -474,3 +474,15 @@ main > section { scroll-margin-top: calc(var(--nav-top) + var(--nav-height) + 12
   .vision-copy h2 { margin-block: 24px 16px; }
   .vision-description p + p { margin-top: 8px; }
 }
+
+.life-card .commute-description {
+  margin-inline-end: calc(-34 * var(--unit));
+  font-size: calc(23 * var(--unit));
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .life-card .commute-description {
+    margin-inline-end: -12px;
+    font-size: clamp(11px, 3.75vw, 14px);
+  }
+}
